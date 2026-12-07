@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyCards Local AI — Генератор карток повторення та міні-тестів</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>StudyCards Local AI</h1>
+        <p class="subtitle">Лабораторна №4 · Казмірчук Вероніка (ЗІПЗ-23-1) · OpenAI-сумісний локальний рантайм</p>
+      </div>
+      <div class="status-pill" id="server-status">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Перевірка сервера...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel">
+      <div class="panel-header">
+        <h2>1. Конспект або навчальний фрагмент</h2>
+        <div class="presets">
+          <button type="button" class="btn-ghost" data-preset="quant">Приклад: Квантизація</button>
+          <button type="button" class="btn-ghost" data-preset="rag">Приклад: RAG</button>
+          <button type="button" class="btn-ghost" data-preset="short">Крайній: 1 речення</button>
+        </div>
+      </div>
+
+      <textarea id="notes-input" rows="11" placeholder="Вставте текст лекції, параграфа або технічної документації українською чи англійською мовою..."></textarea>
+
+      <div class="controls-grid">
+        <label>
+          <span>Кількість карток</span>
+          <select id="cards-count">
+            <option value="3">3 картки</option>
+            <option value="4" selected>4 картки</option>
+            <option value="5">5 карток</option>
+          </select>
+        </label>
+        <label>
+          <span>Режим</span>
+          <select id="study-mode">
+            <option value="cards" selected>Картки + міні-тест</option>
+            <option value="concise">Лише короткі терміни</option>
+          </select>
+        </label>
+        <label>
+          <span>Temperature</span>
+          <input id="temp-input" type="number" min="0" max="1" step="0.1" value="0.3">
+        </label>
+        <label>
+          <span>Max tokens</span>
+          <input id="max-tokens-input" type="number" min="150" max="1400" step="50" value="700">
+        </label>
+      </div>
+
+      <details class="server-settings">
+        <summary>Налаштування локального API-сервера</summary>
+        <div class="controls-grid">
+          <label>
+            <span>Base URL (OpenAI v1)</span>
+            <input id="base-url-input" type="text" value="http://127.0.0.1:8080/v1">
+          </label>
+          <label>
+            <span>Model ID</span>
+            <input id="model-input" type="text" value="Qwen2.5-1.5B-Instruct-Q4_K_M">
+          </label>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button id="generate-btn" type="button" class="btn-primary">Згенерувати картки (Stream)</button>
+        <button id="stop-btn" type="button" class="btn-secondary" disabled>Зупинити</button>
+        <button id="export-btn" type="button" class="btn-ghost" disabled>Експорт TSV (Anki)</button>
+      </div>
+
+      <div id="error-box" class="alert hidden"></div>
+
+      <div class="metrics-bar" id="metrics-bar">
+        <span>Токенів: <strong id="m-tokens">0</strong></span>
+        <span>Швидкість: <strong id="m-tps">—</strong></span>
+        <span>Час відповіді: <strong id="m-time">—</strong></span>
+      </div>
+
+      <details class="raw-stream-box">
+        <summary>Потоковий вивід моделі (Live SSE Stream)</summary>
+        <pre id="raw-stream"></pre>
+      </details>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="panel-header">
+        <h2>2. Інтерактивні картки та перевірка знань</h2>
+        <span class="badge" id="cards-badge">0 карток</span>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        Оберіть готовий приклад або вставте власний конспект ліворуч і натисніть <strong>«Згенерувати картки»</strong>.
+        Клік по картці перевертає її для самоперевірки.
+      </div>
+
+      <div id="cards-grid" class="cards-grid"></div>
+
+      <div id="quiz-section" class="quiz-section hidden">
+        <h3>Міні-тест для самоперевірки</h3>
+        <div id="quiz-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

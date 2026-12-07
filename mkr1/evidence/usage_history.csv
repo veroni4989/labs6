@@ -1,0 +1,8 @@
+timestamp,file,input_chars,total_chunks,selected_chunks,terms_count,grounded_terms,flashcards_count,quiz_count,retries,total_tokens,elapsed_s,api_cost_usd
+2026-12-07T19:27:53,01-history.md,12931,66,3,3,3,3,2,0,1455,33.87,0.0
+2026-12-07T19:28:31,02-linear-models.md,4951,21,3,4,4,2,2,0,1176,27.94,0.0
+2026-12-07T19:29:08,03-nn.md,31161,82,3,3,3,2,2,0,1373,27.11,0.0
+2026-12-07T19:29:57,04-transformers.md,10733,39,3,3,3,3,3,0,1378,38.02,0.0
+2026-12-07T19:30:48,05-local-models.md,45147,91,3,3,3,3,3,0,1695,40.57,0.0
+2026-12-07T19:31:42,06-fine-tuning.md,29385,77,3,3,3,3,2,0,1725,43.57,0.0
+2026-12-07T19:32:46,07-rag.md,29844,60,3,3,3,3,2,0,1880,54.36,0.0

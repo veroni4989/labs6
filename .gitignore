@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+.cache/
+*.gguf
+*.ggml
+*.bin
+*.safetensors
+wandb/
+trainer_output/
+runs_tmp/
+faiss_index/
+tmp_ckpt/
+.DS_Store
+Thumbs.db

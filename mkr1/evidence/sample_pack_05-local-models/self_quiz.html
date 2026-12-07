@@ -1,0 +1,13 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Тест: Лекція 5. Локальні моделі</title>
+<style>body{font-family:Segoe UI,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;background:#f8fafc;color:#1e293b}
+.q{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:1rem;margin-bottom:1rem}
+button{display:block;width:100%;text-align:left;margin:.35rem 0;padding:.55rem .8rem;border:1px solid #cbd5e1;border-radius:6px;background:#f1f5f9;cursor:pointer}
+button.ok{background:#dcfce7;border-color:#16a34a}button.bad{background:#fee2e2;border-color:#dc2626}</style></head>
+<body><h1>Міні-тест: Лекція 5. Локальні моделі</h1><div id="root"></div><script>
+const quiz=[{"question": "Памʼять (GB) ≈ P × frac{Q}{8} × (1 + O)", "options": ["Один", "Другий", "Три"], "correct_index": 0}, {"question": "TTFT — час від надсилання запиту до появи першого токена", "options": ["Один", "Другий", "Три"], "correct_index": 0}, {"question": "TPOT — середній час між наступними токенами", "options": ["Один", "Другий", "Три"], "correct_index": 0}];const root=document.getElementById('root');
+quiz.forEach((item,idx)=>{const d=document.createElement('div');d.className='q';
+d.innerHTML=`<p><b>${idx+1}. ${item.question}</b></p>`;
+(item.options||[]).forEach((o,oi)=>{const b=document.createElement('button');b.textContent=o;
+b.onclick=()=>{d.querySelectorAll('button').forEach(x=>x.disabled=true);
+b.className=(oi===item.correct_index)?'ok':'bad';if(oi!==item.correct_index&&d.querySelectorAll('button')[item.correct_index])d.querySelectorAll('button')[item.correct_index].className='ok';};
+d.appendChild(b);});root.appendChild(d);});</script></body></html>

@@ -1,0 +1,9 @@
+section,name,params,val_loss,accuracy,f1,ms_per_sample
+3_miniGPT,minigpt_v1,1630112,6.1605,,,
+3_miniGPT,minigpt_v2,3342112,5.8756,,,
+3_miniGPT,minigpt_v3,2572112,5.3807,,,
+5_sentiment,tabularisai/multilingual-sentiment-analysis [default (max_len=128)],135300000,,0.95,0.9524,23.8
+5_sentiment,nlptown/bert-base-multilingual-uncased-sentiment [default (max_len=128)],167400000,,1.0,1.0,51.9
+5_sentiment,nlptown/bert-base-multilingual-uncased-sentiment [max_length=32],167400000,,1.0,1.0,48.1
+5_sentiment,nlptown/bert-base-multilingual-uncased-sentiment [max_length=16],167400000,,0.85,0.8696,50.0
+5_sentiment,nlptown/bert-base-multilingual-uncased-sentiment [conf_threshold=0.70 (else neg)],167400000,,0.6,0.3333,45.9
